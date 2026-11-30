@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a6f78">
+<title>Red de Esperanza · Campañas solidarias</title>
+<meta name="description" content="Conectamos a personas con causas reales. Cada aporte se confirma, se rinde y se muestra en vivo.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Red de Esperanza">
+<meta property="og:title" content="Red de Esperanza · Campañas solidarias"><meta property="og:description" content="Conectamos a personas con causas reales. Cada aporte se confirma, se rinde y se muestra en vivo.">
+<meta property="og:image" content="https://oslo144.github.io/campanas/img/voluntarios.jpg"><meta property="og:url" content="https://oslo144.github.io/campanas/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="preload" as="image" href="img/voluntarios.jpg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/detalle.css">
+<link rel="stylesheet" href="css/formularios.css">
+<link rel="stylesheet" href="css/pie-dialogo.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<header id="top">
+  <div class="bar-in">
+    <a class="brand" href="#/" aria-label="Red de Esperanza, ir al inicio">
+      <img src="img/logo.svg" width="46" height="46" alt="">
+      <span><b>Red de<br>Esperanza</b><small>AYUDA SOLIDARIA GLOBAL</small></span>
+    </a>
+    <nav id="menu" aria-label="Principal"></nav>
+    <div id="acct"></div>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="bar-in">
+    <div class="fb"><a class="brand" href="#/"><img src="img/logo.svg" width="42" height="42" alt=""><span><b>Red de<br>Esperanza</b></span></a>
+      <p>Conectamos a personas con causas reales. Cada aporte se confirma, se rinde y se muestra en vivo.</p></div>
+    <div class="fc"><h4><i class="bi bi-compass"></i> Explorar</h4><a href="#/">Campañas</a><a href="#/acceso/registro"><i class="bi bi-person-plus"></i> Crear cuenta</a><a href="#/verificar">Verificar un certificado</a></div>
+    <div class="fc"><h4><i class="bi bi-cloud-check"></i> Estado</h4><small id="nube-estado" style="opacity:.85"></small><a href="#" id="reset"><i class="bi bi-arrow-counterclockwise"></i> Restablecer datos de prueba</a></div>
+    <div class="legal"><span><b>Red de Esperanza</b> · Juntos cambiamos vidas</span><span>Hecho con <i class="bi bi-heart-fill"></i> para quienes más lo necesitan</span></div>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<!-- núcleo -->
+<script src="js/core/util.js"></script>
+<!-- datos locales (sustituyen al servidor) -->
+<script src="js/data/db.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/data/api.js"></script>
+<script src="js/data/exportar.js"></script>
+<script src="js/data/nube.js"></script>
+<!-- interfaz -->
+<script src="js/core/sesion.js"></script>
+<script src="js/views/portada.js"></script>
+<script src="js/views/detalle.js"></script>
+<script src="js/views/cuenta.js"></script>
+<script src="js/views/organizador.js"></script>
+<script src="js/views/admin.js"></script>
+<script src="js/core/rutas.js"></script>
+<script src="js/core/arranque.js"></script>
+</body>
+</html>

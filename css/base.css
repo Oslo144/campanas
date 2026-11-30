@@ -1,0 +1,78 @@
+/* Red de Esperanza · sistema visual v2 — paleta del logo, tipografía editorial + humanista */
+:root{
+  --teal:#2a6f78;--teal-d:#1b4f57;--teal-dd:#0f3037;--teal-l:#e2f0f0;--teal-xl:#f2f9f8;
+  --gold:#e9b35b;--gold-d:#c48a2a;--gold-l:#fbefd6;--orange:#ee8b3f;--orange-d:#d6742a;--orange-l:#fde9d6;
+  --blue:#2d84b5;--blue-l:#dcecf6;--peach:#f6c3a1;
+  --bg:#f4f8f7;--card:#fff;--ink:#14343a;--mut:#58737a;--line:#dbe8e7;
+  --ok:#2c8a5f;--ok-l:#dff2e8;--bad:#c2413a;--bad-l:#fbe4e1;
+  --r:20px;--gut:clamp(16px,3.2vw,64px);
+  --sh:0 1px 2px #0f303712,0 10px 30px -14px #0f303733;
+  --sh-lg:0 2px 4px #0f303712,0 30px 60px -24px #0f303766;
+  --grad:linear-gradient(90deg,var(--teal),var(--blue) 50%,var(--gold));
+  --f:"Nunito","Nunito Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fd:"Fraunces","Georgia","Times New Roman",serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 var(--f);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;
+  background:radial-gradient(900px 500px at 105% -5%,#e9b35b22,transparent 60%),radial-gradient(800px 500px at -10% 8%,#2d84b51c,transparent 60%),var(--bg);
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+h1,h2{font-family:var(--fd);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:18px}
+p{margin:0 0 .8em}a{color:var(--teal);font-weight:700;text-underline-offset:3px}a:hover{color:var(--orange-d)}
+img{max-width:100%}
+::selection{background:var(--gold);color:var(--teal-dd)}
+.m{color:var(--mut);font-size:14px}.sr{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+::-webkit-scrollbar{height:8px;width:10px}::-webkit-scrollbar-thumb{background:#b9d2d1;border-radius:9px}
+
+/* ---------- Encabezado ---------- */
+#top{position:sticky;top:0;z-index:30;background:#ffffffd9;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid #dbe8e7aa;transition:box-shadow .25s}
+#top.sc{box-shadow:0 10px 30px -18px #0f303766}
+#top:before{content:"";display:block;height:4px;background:var(--grad);background-size:200% 100%;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.bar-in{width:100%;margin:0;padding:10px var(--gut);display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.brand img{transition:transform .5s var(--ease)}.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.brand b{display:block;font:700 20px/1 var(--fd);color:var(--teal-d);letter-spacing:-.02em}
+.brand small{display:block;font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--gold-d);margin-top:4px}
+#menu{display:flex;gap:4px;flex:1;min-width:0;justify-content:center}
+#menu a{position:relative;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;text-decoration:none;color:var(--teal-d);font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+#menu a:hover{background:var(--teal-l);color:var(--teal-dd)}
+#menu a.on{background:var(--teal-dd);color:#fff;box-shadow:0 8px 18px -8px #0f3037aa}
+.badge{background:var(--orange);color:#fff;border-radius:999px;padding:0 6px;font-size:11.5px;font-weight:800;min-width:20px;text-align:center;line-height:20px}.badge:empty{display:none}
+#acct{display:flex;align-items:center;gap:10px;flex:none}
+.me{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);padding:3px 14px 3px 3px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:.2s}
+.me:hover{border-color:var(--teal);box-shadow:var(--sh)}
+.me span{line-height:1.15;font-size:14px;font-weight:800;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me small{display:block;font-weight:600;color:var(--mut);font-size:12px;text-transform:capitalize}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--teal-l),var(--gold-l));display:inline-grid;place-items:center;font-weight:800;color:var(--teal-d);flex:none}
+.av.lg{width:100px;height:100px;font-size:36px;border:4px solid #fff;box-shadow:0 0 0 3px var(--gold),var(--sh)}
+
+/* ---------- Botones ---------- */
+.btn,button{font:inherit;font-weight:800;font-size:15px;border:2px solid var(--teal);background:var(--teal);color:#fff;padding:10px 22px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s var(--ease),background .2s,box-shadow .2s,color .2s,border-color .2s;line-height:1.2}
+.btn:hover,button:hover{background:var(--teal-d);border-color:var(--teal-d);color:#fff;transform:translateY(-1px);box-shadow:0 10px 20px -10px #0f3037cc}
+.btn:active,button:active{transform:translateY(1px);box-shadow:none}
+.btn.or{background:linear-gradient(135deg,var(--orange),#f3a04e);border-color:transparent;color:#fff;box-shadow:0 10px 22px -10px #d6742acc}
+.btn.or:hover{background:linear-gradient(135deg,var(--orange-d),var(--orange));border-color:transparent;color:#fff;box-shadow:0 14px 26px -10px #d6742aee}
+.btn.ghost{background:transparent;color:var(--teal);box-shadow:none}.btn.ghost:hover{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal);box-shadow:none}
+.btn.light{background:#fff;border-color:#fff;color:var(--teal-d);box-shadow:0 10px 22px -12px #0008}.btn.light:hover{background:var(--gold-l);border-color:var(--gold-l);color:var(--teal-dd)}
+.btn.bad{background:var(--bad);border-color:var(--bad)}.btn.bad:hover{background:#9f302a;border-color:#9f302a}
+.btn.ghost.bad{background:transparent;color:var(--bad)}.btn.ghost.bad:hover{background:var(--bad-l);color:var(--bad);border-color:var(--bad)}
+.btn.sm,button.sm{padding:6px 15px;font-size:13.5px}
+.btn.lg{padding:15px 30px;font-size:17px}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.ico-btn{width:42px;height:42px;padding:0;position:relative;background:#fff;color:var(--teal);border-color:var(--line)}
+.ico-btn:hover{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.ico-btn .badge{position:absolute;top:-5px;right:-5px;box-shadow:0 0 0 2px #fff}
+.ico-btn svg{width:21px;height:21px}
+
+/* Iconos de Bootstrap Icons en títulos, menú y etiquetas */
+h1>.bi,h2>.bi,h3>.bi,h4>.bi{color:var(--orange);margin-right:.35em;font-size:.82em;vertical-align:-.04em}
+footer h4>.bi{color:inherit;opacity:.85}
+label>.bi{margin-right:.3em;color:var(--teal);opacity:.85}
+.stat span>.bi{margin-right:.25em;opacity:.8}
+#menu a>.bi,.btn>.bi,button>.bi,.tag>.bi{line-height:1}
+.fc a>.bi{margin-right:.4em;opacity:.85}
+.panel>h3:has(>.bi):before,.pad>h3:has(>.bi):before{display:none}
